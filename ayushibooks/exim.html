@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exim Bank MT (Internal Audit) – Exam Handbook</title>
+    <style>
+        :root {
+            --bg: #f6f8fa;
+            --card: #fff;
+            --ink: #14212e;
+            --mut: #55636f;
+            --line: #d5dde4;
+            --acc: #0b6b5c;
+            --acc2: #e8f3f0;
+            --warn: #8a4b00;
+            --warnbg: #fff4e0
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root {
+                --bg: #10171d;
+                --card: #17212a;
+                --ink: #e6edf2;
+                --mut: #9fb0bc;
+                --line: #2c3a46;
+                --acc: #4fc3ad;
+                --acc2: #16312d;
+                --warn: #f0b860;
+                --warnbg: #33260f
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 56px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.65 Georgia, "Times New Roman", serif
+        }
+
+        h1,
+        h2,
+        h3,
+        nav,
+        summary,
+        th,
+        .tag {
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif
+        }
+
+        header {
+            padding: 36px 20px 22px;
+            max-width: 920px;
+            margin: auto
+        }
+
+        h1 {
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+            line-height: 1.2;
+            margin: 0 0 8px
+        }
+
+        header p {
+            color: var(--mut);
+            margin: 0;
+            max-width: 62ch
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            border-bottom: 1px solid var(--line);
+            z-index: 5;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 12px 14px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: .88rem
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            background: var(--acc2);
+            outline: none
+        }
+
+        main {
+            max-width: 920px;
+            margin: auto;
+            padding: 0 20px 60px
+        }
+
+        section {
+            padding-top: 30px
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            margin: 0 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--acc)
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            margin: 20px 0 6px;
+            color: var(--acc)
+        }
+
+        .box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin: 12px 0
+        }
+
+        .warn {
+            background: var(--warnbg);
+            border-color: var(--warn);
+            color: var(--ink)
+        }
+
+        .warn b {
+            color: var(--warn)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            font-size: .93rem;
+            margin: 10px 0
+        }
+
+        th,
+        td {
+            border: 1px solid var(--line);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            background: var(--acc2)
+        }
+
+        .scroll {
+            overflow-x: auto
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 6px 0
+        }
+
+        li {
+            margin: 3px 0
+        }
+
+        details {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            margin: 8px 0
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 10px 14px;
+            font-weight: 600;
+            font-size: .95rem
+        }
+
+        summary:focus-visible {
+            outline: 2px solid var(--acc)
+        }
+
+        details>div {
+            padding: 2px 16px 12px;
+            border-top: 1px dashed var(--line)
+        }
+
+        .tag {
+            font-size: .74rem;
+            background: var(--acc2);
+            color: var(--acc);
+            border-radius: 3px;
+            padding: 1px 7px;
+            margin-left: 6px;
+            font-weight: 600
+        }
+
+        a {
+            color: var(--acc)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px
+        }
+
+        .grid .box {
+            margin: 0
+        }
+
+        code {
+            background: var(--acc2);
+            padding: 0 4px;
+            border-radius: 3px;
+            font-size: .9em
+        }
+
+        footer {
+            max-width: 920px;
+            margin: auto;
+            padding: 0 20px 40px;
+            color: var(--mut);
+            font-size: .85rem
+        }
+
+        @media print {
+            nav {
+                display: none
+            }
+
+            details {
+                break-inside: avoid
+            }
+
+            details>div {
+                display: block
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Exim Bank – Management Trainee (Internal Audit)<br>Exam Handbook</h1>
+        <p>Built from Advertisement No. HRM/MT/M/2026-27/05 and your 11-chapter syllabus. Click any question to reveal a
+            model-answer outline. Try writing your own answer first, on a typed timer.</p>
+    </header>
+    <nav aria-label="Sections">
+        <a href="#glance">Exam at a glance</a><a href="#strategy">Strategy</a><a href="#frames">Answer frameworks</a><a
+            href="#syllabus">Syllabus map</a><a href="#resources">Resources</a><a href="#case">Part I cases</a><a
+            href="#qbank">Question bank</a><a href="#pyq">Previous papers</a><a href="#plan">Study plan</a>
+    </nav>
+    <main>
+
+        <section id="glance">
+            <h2>Exam at a glance</h2>
+            <div class="box warn"><b>Deadline:</b> online applications close on 11 December 2026 (fee payment included).
+                The link opened on 27 November 2026. Apply for only one post; if you apply twice, only the latest
+                registration is kept. Written test is tentatively in December 2026; the exact date comes by call letter
+                and at <a href="https://www.eximbankindia.in/careers">eximbankindia.in/careers</a>.</div>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th>Item</th>
+                        <th>What the advertisement says</th>
+                    </tr>
+                    <tr>
+                        <td>Post</td>
+                        <td>Management Trainee (Internal Audit): 5 posts. Graduation with 60%, plus MBA/PGDBA/PGDBM/MMS
+                            (Finance / International Business / Foreign Trade), or CA (ICAI membership mandatory). Age
+                            21–28 on 1 Nov 2026, with category relaxations.</td>
+                    </tr>
+                    <tr>
+                        <td>Test</td>
+                        <td>“Professional Knowledge – Subjective”, 100 marks, 2 h 30 min, typed answers on computer.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Part I</td>
+                        <td>Question 1, compulsory case study / question for your specialisation: <b>40 marks</b>.</td>
+                    </tr>
+                    <tr>
+                        <td>Part II</td>
+                        <td>Attempt any <b>6 of 8</b> questions based on your specialisation: <b>60 marks</b> (about 10
+                            each, my inference from 60 ÷ 6).</td>
+                    </tr>
+                    <tr>
+                        <td>Selection</td>
+                        <td>Written test (70% weight) + interview (30% weight). No sectional cut-off. Shortlist is by
+                            written-test performance.</td>
+                    </tr>
+                    <tr>
+                        <td>After selection</td>
+                        <td>1 year as MT on ₹65,000/month stipend, then Deputy Manager (JM-I). ₹3 lakh service bond: 1
+                            year as MT plus minimum 5 years as Deputy Manager.</td>
+                    </tr>
+                    <tr>
+                        <td>Reporting</td>
+                        <td>Late arrivals are not admitted. Plan to be at the venue about 4 hours. Carry the call
+                            letter, original photo ID plus a photocopy, with the name matching exactly. Mobile phones
+                            are prohibited.</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="box"><b>Note on the pattern you pasted:</b> the IRAC, short-note and procedural question types
+                describe a general descriptive (legal-style) paper. The official structure is 40 + 60 marks as above, so
+                expect <b>one long case study</b> and <b>eight shorter questions</b> in your specialisation. Your
+                syllabus screenshot has a heavy legal and regulatory slice (Chapters 5, 6, 10, 11), so those frameworks
+                will matter. I could not confirm the syllabus slide’s source from the advertisement, so confirm it
+                against the call letter or the careers page.</div>
+        </section>
+
+        <section id="strategy">
+            <h2>150-minute strategy</h2>
+            <table>
+                <tr>
+                    <th>Block</th>
+                    <th>Time</th>
+                    <th>How to use it</th>
+                </tr>
+                <tr>
+                    <td>Read paper, choose 6 of 8</td>
+                    <td>8 min</td>
+                    <td>Mark the 6 you can answer best; note the 2 you drop.</td>
+                </tr>
+                <tr>
+                    <td>Part I case study (40)</td>
+                    <td>50 min</td>
+                    <td>5 min planning, 40 min typing, 5 min review. Use the CCCER format below.</td>
+                </tr>
+                <tr>
+                    <td>Part II, six questions (60)</td>
+                    <td>80 min</td>
+                    <td>About 13 min each: 2 min outline, 10 min typing, 1 min check.</td>
+                </tr>
+                <tr>
+                    <td>Buffer</td>
+                    <td>12 min</td>
+                    <td>Review, fix section numbers, add examples.</td>
+                </tr>
+            </table>
+            <ul>
+                <li>Typing speed decides how much you can say. Practise typing 250–300 words of structured answer in 10
+                    minutes.</li>
+                <li>Use short headings, numbered points and small tables. Type plain text, since you may not get rich
+                    formatting.</li>
+                <li>Quote a section, circular or standard only when you are sure. Otherwise say it in plain language
+                    (“RBI requires…”). A wrong section number costs more than a paraphrase.</li>
+                <li>For an internal-audit paper, always finish with a <b>recommendation</b>. That is what an auditor is
+                    paid to give.</li>
+            </ul>
+        </section>
+
+        <section id="frames">
+            <h2>Answer frameworks</h2>
+            <div class="grid">
+                <div class="box">
+                    <h3>IRAC (problem / scenario)</h3><b>I</b>ssue (1–2 lines) → <b>R</b>ule (section / circular) →
+                    <b>A</b>pplication to the facts → <b>C</b>onclusion (2-line verdict).
+                </div>
+                <div class="box">
+                    <h3>CCCER (audit observation / case)</h3><b>C</b>ondition (what you found) → <b>C</b>riteria (policy
+                    / RBI norm breached) → <b>C</b>ause → <b>E</b>ffect (risk, ₹ impact) → <b>R</b>ecommendation +
+                    management action + timeline.
+                </div>
+                <div class="box">
+                    <h3>DICE (concept / short note)</h3><b>D</b>efine → <b>I</b>mportant features or components (bullets
+                    / table) → <b>C</b>ase / example → <b>E</b>valuation: why it matters to the bank.
+                </div>
+                <div class="box">
+                    <h3>Procedure (stepwise)</h3>Trigger → notice / timeline → action → remedy / appeal → consequence.
+                    Always write the day counts.
+                </div>
+            </div>
+            <div class="box"><b>Comparison questions:</b> two-column table with 5–6 rows (basis, meaning, governing law,
+                parties, liability, example), then a 2-line conclusion.</div>
+        </section>
+
+        <section id="syllabus">
+            <h2>Syllabus map with an internal-audit lens</h2>
+            <p>Priority is my judgement for an Internal Audit paper: <b>H</b> high, <b>M</b> medium. Rules and
+                thresholds change, so check each against the latest RBI circular.</p>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Chapter</th>
+                        <th>Pri</th>
+                        <th>Cover these</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Annual Reports &amp; Financial Statement Analysis</td>
+                        <td>H</td>
+                        <td>Balance sheet, P&amp;L and cash flow; ratio analysis (CRAR, NIM, GNPA/NNPA, PCR, CASA,
+                            ROA/ROE, cost-to-income); schedules and notes to accounts; auditor’s report and modified
+                            opinions; Key Audit Matters; contingent liabilities; Ind AS 109 ECL basics; red flags in
+                            accounts.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Financial Projections &amp; Investment Appraisal</td>
+                        <td>H</td>
+                        <td>NPV, IRR, payback, PI; DSCR, TOL/TNW, current ratio; projected balance sheet, cash-flow and
+                            funds-flow; sensitivity and break-even analysis; project cost and means of finance; auditing
+                            a credit appraisal.</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Financial Management &amp; Forex Markets</td>
+                        <td>M</td>
+                        <td>Cost of capital, capital structure, working capital; forex spot, forward, swaps, options;
+                            covered interest parity; exposure types; hedging; nostro/vostro reconciliation; dealing-room
+                            controls.</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Trade Finance &amp; International Banking</td>
+                        <td>H</td>
+                        <td>Letters of credit (UCP 600, ISBP), bank guarantees (URDG 758), collections (URC 522),
+                            pre/post-shipment credit, buyer’s credit, ECB, Incoterms, SWIFT messages, discrepancies.
+                            Very relevant for Exim Bank.</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>KYC, AML &amp; Regulatory Compliance</td>
+                        <td>H</td>
+                        <td>RBI KYC Master Direction; CDD and beneficial owner; PMLA 2002 and FIU-IND reporting (CTR,
+                            STR); FATF recommendations; risk categorisation; audit of KYC and AML controls; sanctions.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Stressed Accounts, NPA &amp; Recovery</td>
+                        <td>H</td>
+                        <td>IRACP norms, SMA-0/1/2, NPA classification and provisioning; resolution framework; SARFAESI;
+                            IBC 2016; DRT; OTS; ARCs; NI Act s.138; fraud classification; early warning signals; credit
+                            audit and evergreening.</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Risk Management &amp; Banking Audit</td>
+                        <td>H</td>
+                        <td>Credit, market, liquidity, operational risk; Basel III (3 pillars, LCR, NSFR); ICAAP; ALM;
+                            Risk-Based Internal Audit; concurrent audit; three lines of defence; Audit Committee of the
+                            Board; IS audit; audit planning, sampling, working papers, reporting.</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Indian &amp; Global Economy</td>
+                        <td>M</td>
+                        <td>Monetary policy and repo, inflation targeting, fiscal and current-account deficits, trade
+                            policy, rupee, global growth and rates. Read the latest Economic Survey, RBI policy
+                            statements and IMF WEO.</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Indian Financial System &amp; Institutions</td>
+                        <td>M</td>
+                        <td>RBI, SEBI, IRDAI, PFRDA; banks, AIFIs (Exim Bank, NABARD, SIDBI, NaBFID), NBFCs and
+                            scale-based regulation; money, debt and equity markets; payment systems; Exim Bank’s
+                            mandate.</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Taxation &amp; International Tax Framework</td>
+                        <td>M</td>
+                        <td>TDS on interest and fees, withholding on non-residents, DTAA, transfer pricing, BEPS and the
+                            global minimum tax, GST on banking services. Note that the Income-tax Act, 2025 replaces the
+                            1961 Act from 1 April 2026, so check section references.</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Legal &amp; Regulatory Framework</td>
+                        <td>H</td>
+                        <td>Contract Act (indemnity, guarantee, bailment, pledge); Negotiable Instruments Act; Banking
+                            Regulation Act 1949; Export-Import Bank of India Act 1981; FEMA 1999; Companies Act
+                            (internal audit, ultra vires); Transfer of Property Act (mortgage); banker’s lien, set-off;
+                            SARFAESI.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section id="resources">
+            <h2>Resources and links</h2>
+            <p>All links go to official or well-known sources. Open them from here, but confirm the latest version of
+                each circular on its own site.</p>
+            <h3>Primary sources (study these first)</h3>
+            <ul>
+                <li><a href="https://www.eximbankindia.in/careers">Exim Bank careers page</a>: notices, call letters,
+                    updates. Also read the Bank’s Annual Report on <a
+                        href="https://www.eximbankindia.in">eximbankindia.in</a> for Chapter 1 practice.</li>
+                <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx">RBI Master Directions</a>:
+                    KYC, IRACP, fraud, outsourcing, risk-based internal audit, Basel III.</li>
+                <li><a href="https://www.rbi.org.in">RBI website</a>: Financial Stability Report, Report on Trend and
+                    Progress of Banking, Monetary Policy Statements, Handbook of Statistics.</li>
+                <li><a href="https://www.indiacode.nic.in">India Code</a>: Bare Acts (Contract Act, NI Act, SARFAESI,
+                    IBC, PMLA, BR Act, FEMA, Companies Act, Exim Bank Act).</li>
+                <li><a href="https://ibbi.gov.in">IBBI</a> (IBC rules and regulations) and <a
+                        href="https://fiuindia.gov.in">FIU-IND</a> (AML reporting).</li>
+                <li><a href="https://www.icai.org">ICAI</a>: Standards on Auditing, Standards on Internal Audit,
+                    Guidance Notes on bank audit.</li>
+                <li><a href="https://www.theiia.org">The IIA</a>: Global Internal Audit Standards. <a
+                        href="https://www.isaca.org">ISACA</a>: IS audit and COBIT.</li>
+                <li><a href="https://www.indiabudget.gov.in">Union Budget and Economic Survey</a>, <a
+                        href="https://incometaxindia.gov.in">Income Tax Dept.</a>, <a
+                        href="https://www.cbic.gov.in">CBIC (GST)</a>, <a href="https://www.dgft.gov.in">DGFT</a>, <a
+                        href="https://www.sebi.gov.in">SEBI</a>.</li>
+                <li><a href="https://www.fatf-gafi.org">FATF</a>, <a href="https://www.imf.org/en/Publications/WEO">IMF
+                        World Economic Outlook</a>, <a href="https://iccwbo.org">ICC</a> (UCP 600, URDG 758, ISBP are
+                    sold here).</li>
+            </ul>
+            <h3>Books and courseware</h3>
+            <ul>
+                <li>IIBF (<a href="https://www.iibf.org.in">iibf.org.in</a>) JAIIB/CAIIB texts: Legal &amp; Regulatory
+                    Aspects of Banking, Bank Financial Management, Advanced Bank Management, Risk and Insurance. These
+                    match your Chapters 3, 5–7, 9 and 11 closely.</li>
+                <li>ICAI study material: Auditing and Assurance, Financial Management, Strategic Financial Management,
+                    Indirect and Direct Tax Laws.</li>
+                <li>Any standard text on Indian Financial System, and a trade-finance primer covering LCs and
+                    guarantees.</li>
+                <li>Daily: one business newspaper, plus the RBI press releases page.</li>
+            </ul>
+            <h3>Previous-paper hunting</h3>
+            <p>Search Exim Bank MT recruitment memory-based papers and exam-experience posts on the usual exam-prep
+                forums and YouTube channels. Treat them as hints only; no one outside the Bank can verify them.</p>
+        </section>
+
+        <section id="case">
+            <h2>Part I: practice case studies (40 marks)</h2>
+            <details>
+                <summary>Case 1: Concurrent audit of a trade-finance branch <span class="tag">40 marks</span></summary>
+                <div>
+                    <p><b>Facts:</b> During a concurrent audit of a branch handling import LCs, you find: (a) discrepant
+                        documents were accepted and the payment released without the applicant’s waiver; (b) the LC
+                        margin was reduced verbally by the branch head; (c) a bill of entry was never received for 6
+                        import payments over ₹2 crore total, and the account is still shown as regular; (d) the same
+                        beneficiary appears in unusually round-figure LCs from related entities.</p>
+                    <p><b>Questions:</b> (i) Identify the control failures and risks. (ii) Which norms are breached?
+                        (iii) Should this be treated as a fraud or red-flagged account? (iv) Draft your report with
+                        recommendations.</p>
+                    <b>Outline answer</b>
+                    <ul>
+                        <li><b>Issues:</b> operational and credit risk through discrepancy handling and margin override;
+                            FEMA/AD-bank risk through missing bill-of-entry evidence; AML and fraud risk through
+                            round-figure circular LCs among related parties (possible trade-based money laundering).
+                        </li>
+                        <li><b>Criteria:</b> UCP 600 (discrepancy examination within 5 banking days, refusal rules;
+                            payment against discrepancies needs the applicant’s waiver under bank policy); sanction
+                            terms for margin; the Bank’s delegation of powers; FEMA import-payment evidence
+                            requirements; RBI fraud and KYC/AML directions.</li>
+                        <li><b>Application:</b> the verbal margin cut breaches sanction and maker-checker control;
+                            unreceived BoE means the Bank cannot show the goods came in, so follow up or report per
+                            FEMA/RBI rules; related-entity pattern calls for an STR assessment and enhanced due
+                            diligence.</li>
+                        <li><b>Fraud view:</b> do not conclude fraud on assumption. Record as a red-flagged account,
+                            seek explanation, put to the fraud-monitoring committee/process, and report in line with
+                            RBI’s fraud framework if confirmed.</li>
+                        <li><b>Recommendation (CCCER):</b> recover the margin and obtain a ratified sanction; chase BoE
+                            with a hard deadline; escalate to compliance and the principal officer; review of all LCs by
+                            the branch head over 12 months; training and system-enforced maker-checker; report to the
+                            Audit Committee with 30/60/90-day closure.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>Case 2: Stressed corporate account and evergreening <span class="tag">40 marks</span></summary>
+                <div>
+                    <p><b>Facts:</b> A manufacturing borrower’s DSCR fell from 1.6 to 0.9. Stock statements show
+                        inventory up 45% while sales are flat. A new term loan was sanctioned in the same quarter, and
+                        the proceeds were used to repay overdue instalments of an older loan. Receivables have been aged
+                        beyond 180 days but not provided for.</p>
+                    <p><b>Questions:</b> (i) Analyse the indicators. (ii) Is there evergreening? (iii) How should the
+                        account be classified and provided? (iv) What recovery options exist?</p>
+                    <b>Outline answer</b>
+                    <ul>
+                        <li><b>Ratios:</b> DSCR below 1 means cash flows cannot service debt; inventory build with flat
+                            sales signals demand weakness or inflated stock; aged debtors point to weak collections and
+                            overstated drawing power.</li>
+                        <li><b>Evergreening:</b> yes, indicative. A new loan used to service an older one is a classic
+                            sign. Test with end-use verification, fund-flow tracking and account statements. Concealment
+                            of stress is an audit finding in itself.</li>
+                        <li><b>Classification:</b> an account becomes NPA when interest or principal is overdue beyond
+                            90 days, and SMA stages 0/1/2 signal 1–30, 31–60 and 61–90 days overdue. Apply IRACP norms
+                            and provide per the asset class. Missing provisions on stale receivables go to the “Criteria
+                            / Effect” of the observation.</li>
+                        <li><b>Recovery path:</b> early-warning review → resolution plan under the RBI resolution
+                            framework → SARFAESI notice if secured → IBC application (s.7 by financial creditor) → DRT
+                            as applicable → OTS or ARC sale if value is better.</li>
+                        <li><b>Report:</b> CCCER format with quantified under-provisioning, accountability of
+                            sanctioning officers, and a recommendation to strengthen post-disbursement monitoring.</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+        <section id="qbank">
+            <h2>Part II: question bank (10 marks each)</h2>
+            <p>These are <b>practice questions written for this handbook</b>, not recalled exam questions. The outlines
+                show the key points a good answer would cover.</p>
+
+            <h3>Ch 1–2: Financial analysis and appraisal</h3>
+            <details>
+                <summary>Q1. Explain the key ratios an internal auditor would use to assess a bank’s financial health.
+                    <span class="tag">DICE</span></summary>
+                <div>
+                    <ul>
+                        <li><b>Capital:</b> CRAR (against the regulatory minimum plus buffers), CET1.</li>
+                        <li><b>Asset quality:</b> GNPA, NNPA, PCR, slippage ratio.</li>
+                        <li><b>Earnings:</b> NIM, ROA, ROE, cost-to-income.</li>
+                        <li><b>Liquidity and funding:</b> LCR, NSFR, CASA, credit-deposit ratio.</li>
+                        <li>Use trends, peer comparison and quality of earnings, not one-year figures. Conclude with
+                            what each deterioration means for audit focus.</li>
+                    </ul>
+                </div>
+            </details>
+            <details>
+                <summary>Q2. Distinguish between a qualified opinion, adverse opinion and disclaimer of opinion. <span
+                        class="tag">Comparison</span></summary>
+                <div>Table by: basis (material misstatement vs. inability to get evidence), pervasiveness, effect on
+                    users, example. Qualified: material but not pervasive; Adverse: material and pervasive misstatement;
+                    Disclaimer: unable to obtain sufficient appropriate evidence and possible effects are pervasive.
+                    Mention Key Audit Matters and emphasis-of-matter paragraphs are not modifications.</div>
+            </details>
+            <details>
+                <summary>Q3. NPV and IRR give conflicting rankings for two mutually exclusive projects. Which do you
+                    prefer and why? <span class="tag">Analytical</span></summary>
+                <div>Conflicts arise from scale and timing differences. NPV assumes reinvestment at the cost of capital
+                    and measures absolute value added, so it is preferred. IRR assumes reinvestment at IRR and can give
+                    multiple IRRs for non-conventional flows. Mention incremental IRR / MIRR as a fix. Conclude: choose
+                    the higher NPV if the cost of capital is correct.</div>
+            </details>
+            <details>
+                <summary>Q4. What do you check when auditing a term-loan appraisal? <span class="tag">Audit</span>
+                </summary>
+                <div>Promoter background and CIBIL/CRILC; project report assumptions; DSCR and its sensitivity; means of
+                    finance and promoter contribution; security and valuation; sanction vs. delegation; conditions
+                    precedent; end-use monitoring; reporting of deviations.</div>
+            </details>
+
+            <h3>Ch 3–4: Forex and trade finance</h3>
+            <details>
+                <summary>Q5. Spot is ₹88.00/USD. Interest rates are 6% in India and 4% in the US for one year. Estimate
+                    the one-year forward rate and explain the logic. <span class="tag">Problem</span></summary>
+                <div>Covered interest parity: F ≈ S × (1 + i<sub>INR</sub>) / (1 + i<sub>USD</sub>) = 88 × 1.06 / 1.04 ≈
+                    ₹89.69. The rupee is at a forward premium on the dollar, with the USD at a premium of about 1.9%.
+                    Explain that the difference arises from interest differentials and that arbitrage enforces it.
+                    (Figures are illustrative.)</div>
+            </details>
+            <details>
+                <summary>Q6. Discuss the examination of documents under UCP 600 and the treatment of discrepancies.
+                    <span class="tag">Procedure</span></summary>
+                <div>Banks deal in documents, not goods. Examination is limited to five banking days after presentation.
+                    Documents must comply on their face with the terms of the credit, UCP and ISBP. If discrepant, the
+                    issuing bank may hold documents and seek the applicant’s waiver, or refuse with a single notice
+                    listing all discrepancies. The audit angle is to check refusal timing, waiver evidence, and margin
+                    and limit coverage.</div>
+            </details>
+            <details>
+                <summary>Q7. Compare a Letter of Credit and a Bank Guarantee. <span class="tag">Comparison</span>
+                </summary>
+                <div>Rows: purpose (payment vs. performance or financial default), primary vs. secondary role, governing
+                    rules (UCP 600 vs. URDG 758), trigger (compliant documents vs. demand), risk to bank, expiry,
+                    example. Conclude that both are contingent liabilities that need careful audit of limits, margin and
+                    cancellation.</div>
+            </details>
+            <details>
+                <summary>Q8. What audit checks apply to export packing credit and post-shipment finance? <span
+                        class="tag">Audit</span></summary>
+                <div>Sanction and limit; end-use against firm order or LC; shipment within the stipulated period;
+                    liquidation within the prescribed period; export documents and realisation tracking; interest
+                    subvention and claims; overdue handling and reporting under FEMA.</div>
+            </details>
+
+            <h3>Ch 5: KYC and AML</h3>
+            <details>
+                <summary>Q9. Explain Customer Due Diligence and the role of beneficial ownership in KYC. <span
+                        class="tag">DICE</span></summary>
+                <div>Define CDD (identify and verify the customer, understand the nature of business, and ongoing
+                    monitoring). Elements: CIP, beneficial owner identification (controlling ownership interest, with a
+                    threshold for companies of 10%), risk categorisation (low, medium, high), enhanced due diligence for
+                    high risk, periodic updation. Audit tests: sampling of account opening, UBO evidence, screening
+                    against sanctions lists.</div>
+            </details>
+            <details>
+                <summary>Q10. Outline a bank’s reporting obligations under the PMLA, 2002. <span
+                        class="tag">Procedure</span></summary>
+                <div>Appoint a Principal Officer and a Designated Director; maintain records of transactions and
+                    identity for the prescribed period; report cash transactions (CTR), suspicious transactions (STR,
+                    promptly on forming a suspicion) and cross-border wire and other prescribed reports to FIU-IND; no
+                    tipping off. Verify exact timelines in the current Rules before quoting them.</div>
+            </details>
+
+            <h3>Ch 6: Stressed assets and recovery</h3>
+            <details>
+                <summary>Q11. Describe the procedure under Section 13(2) of the SARFAESI Act. <span
+                        class="tag">Procedure</span></summary>
+                <div>
+                    <ul>
+                        <li><b>Trigger:</b> a secured creditor classifies the account as NPA and the borrower defaults.
+                        </li>
+                        <li><b>Notice:</b> s.13(2) demand notice, 60 days to discharge liabilities in full.</li>
+                        <li><b>Borrower’s reply:</b> representation or objection under s.13(3A), which the lender must
+                            consider and answer within 15 days.</li>
+                        <li><b>Failing payment:</b> s.13(4) measures: take possession, take over management, appoint a
+                            manager, or require debtors to pay.</li>
+                        <li><b>Remedy:</b> borrower may appeal to the DRT under s.17.</li>
+                        <li>Conclude with the limits (for example, the threshold in s.31 and exclusions).</li>
+                    </ul>
+                </div>
+            </details>
+            <details>
+                <summary>Q12. Mr A’s cheque issued to the bank bounces for insufficient funds. Advise on action under
+                    Section 138, NI Act. <span class="tag">IRAC</span></summary>
+                <div><b>Issue:</b> can the bank prosecute? <b>Rule:</b> s.138 applies if the cheque was issued for a
+                    legally enforceable debt, presented within its validity (3 months), and the drawer fails to pay
+                    after notice. Steps: send a written demand notice within 30 days of receiving the bank’s return
+                    memo; the drawer has 15 days to pay; if not, file a complaint within 1 month after that period
+                    (s.142). <b>Application:</b> a bounced cheque for a loan instalment qualifies. <b>Conclusion:</b>
+                    the bank can prosecute if the timelines are met. Penalty: imprisonment up to 2 years, fine up to
+                    twice the cheque amount, or both. Missing the notice window kills the complaint.</div>
+            </details>
+            <details>
+                <summary>Q13. Compare SARFAESI action with an IBC application. <span class="tag">Comparison</span>
+                </summary>
+                <div>Rows: applicability (secured creditor with security interest vs. financial/operational creditor or
+                    the corporate debtor itself), default threshold, forum (self-help with DRT appeal vs. NCLT), outcome
+                    (enforcement vs. time-bound resolution or liquidation), moratorium, role of the committee of
+                    creditors, timeline (IBC: 180 days, extendable by 90, with an outer limit of 330 days including
+                    litigation). Mention s.29A for resolution applicants.</div>
+            </details>
+            <details>
+                <summary>Q14. List early-warning signals of stress and the audit response. <span class="tag">Short
+                        note</span></summary>
+                <div>Delay in stock statements, rising unsecured overdrafts, frequent LC devolvement, cheque returns,
+                    diversion of funds, falling DSCR, promoter share pledges, auditor qualification or resignation,
+                    adverse media. Response: flag on EWS system, joint review, tighter monitoring, escalation to the
+                    Audit Committee.</div>
+            </details>
+
+            <h3>Ch 7: Risk and audit</h3>
+            <details>
+                <summary>Q15. Explain the three lines of defence and where Internal Audit fits. <span
+                        class="tag">DICE</span></summary>
+                <div>First line: business and operations own risk. Second line: risk management and compliance set
+                    policy and monitor. Third line: independent Internal Audit gives assurance to the Audit Committee.
+                    Stress independence, reporting to the Board committee, and no operational duties.</div>
+            </details>
+            <details>
+                <summary>Q16. What is Risk-Based Internal Audit and how does it differ from transaction-based audit?
+                    <span class="tag">Comparison</span></summary>
+                <div>Risk-based: audit plan driven by the risk assessment of each unit or process, with frequency and
+                    depth linked to risk; forward-looking; covers controls and governance. Transaction-based: tests
+                    transactions, past-focused and repetitive. Describe the cycle: risk assessment, audit plan,
+                    fieldwork, reporting, follow-up, and Board review.</div>
+            </details>
+            <details>
+                <summary>Q17. Compare concurrent audit with statutory audit and internal inspection. <span
+                        class="tag">Comparison</span></summary>
+                <div>Rows: appointed by, objective, timing (near real-time vs. periodic), scope, report to, legal basis.
+                    Concurrent audit is real-time risk-sensitive coverage of high-value transactions; statutory audit
+                    gives an opinion on the financial statements; internal inspection tests branch compliance.</div>
+            </details>
+            <details>
+                <summary>Q18. Describe the three pillars of Basel III. <span class="tag">Short note</span></summary>
+                <div>Pillar 1: minimum capital for credit, market and operational risk, plus buffers, leverage ratio,
+                    LCR and NSFR. Pillar 2: supervisory review and ICAAP. Pillar 3: market discipline through
+                    disclosures. Internal audit reviews data integrity and ICAAP processes.</div>
+            </details>
+            <details>
+                <summary>Q19. What controls would you test in an IS audit of core banking? <span
+                        class="tag">Audit</span></summary>
+                <div>Access management and segregation of duties, change management, backup and DR, logs and monitoring,
+                    interface integrity (SWIFT, payments), cyber controls, vendor risk. Mention auditor’s evidence and
+                    reporting to the Information Security committee.</div>
+            </details>
+
+            <h3>Ch 8–10: Economy, system and tax</h3>
+            <details>
+                <summary>Q20. How does a change in the repo rate transmit to a bank’s balance sheet? <span
+                        class="tag">Analytical</span></summary>
+                <div>Loans linked to external benchmarks reprice quickly; deposit costs lag; effects on NIM, ALM gaps,
+                    investment valuations (bond yields), credit demand and asset quality. Mention that the MPC sets
+                    policy with an inflation target; check the current target and stance before the exam.</div>
+            </details>
+            <details>
+                <summary>Q21. What role does Exim Bank play in the Indian financial system? <span class="tag">Short
+                        note</span></summary>
+                <div>Statutory institution under the Export-Import Bank of India Act, 1981, set up to finance,
+                    facilitate and promote international trade. Offers lines of credit, overseas investment finance,
+                    export credit and project exports support. Relate to Chapter 9 and bring in a recent annual-report
+                    fact.</div>
+            </details>
+            <details>
+                <summary>Q22. Explain withholding tax on interest paid to a non-resident and the role of a DTAA. <span
+                        class="tag">Conceptual</span></summary>
+                <div>Payer deducts tax at the prescribed rate and deposits it; DTAA may reduce the rate on production of
+                    a tax residency certificate and other forms; benefit of the lower of Act or treaty rate; gross-up
+                    clause matters in loan agreements. Audit: check deduction, deposit and filing, and form compliance.
+                    Verify rates under the current Act.</div>
+            </details>
+
+            <h3>Ch 11: Legal framework</h3>
+            <details>
+                <summary>Q23. Distinguish a contract of indemnity from a contract of guarantee. <span
+                        class="tag">Comparison</span></summary>
+                <div>Indemnity (Contract Act s.124): two parties; promise to save the other from loss; primary
+                    liability. Guarantee (s.126): three parties (creditor, principal debtor, surety); surety’s liability
+                    is secondary and co-extensive with the debtor’s (s.128). Discharge of surety on variation of terms
+                    without consent (s.133). Example: bank guarantee for a contractor.</div>
+            </details>
+            <details>
+                <summary>Q24. Write short notes on: (a) ultra vires, (b) banker’s lien, (c) mortgage. <span
+                        class="tag">Short notes</span></summary>
+                <div>(a) Act beyond the powers in the memorandum or statute is void, and cannot be ratified. (b) General
+                    lien of a banker over the customer’s securities in its possession (Contract Act s.171) unless
+                    otherwise agreed. (c) Transfer of an interest in specific immovable property to secure a loan
+                    (Transfer of Property Act s.58), with six types, such as simple mortgage and equitable mortgage by
+                    deposit of title deeds. Add one example each.</div>
+            </details>
+        </section>
+
+        <section id="pyq">
+            <h2>Previous papers: how to build your own bank</h2>
+            <div class="box warn"><b>Be careful here:</b> I do not have verified past Exim Bank MT (Internal Audit)
+                papers, and I would rather not invent “previous year questions”. Use the steps below to gather real
+                ones.</div>
+            <ol>
+                <li>Search for Exim Bank MT and Manager “Professional Knowledge – Subjective” exam experience and
+                    memory-based papers. Cross-check any question that appears in two or more independent accounts.</li>
+                <li>Look at the Bank’s earlier MT recruitment advertisements and syllabus notes on the careers page.
+                </li>
+                <li>Use similar descriptive papers for practice: RBI Grade B Phase II (Finance &amp; Management and
+                    Economic &amp; Social Issues), NABARD Grade A/B Phase II, SIDBI Grade A, and IIBF JAIIB/CAIIB
+                    descriptive case studies.</li>
+                <li>Log each question with chapter, type (case, comparison, short note, procedure) and your score. After
+                    30 questions you will see which chapters repeat.</li>
+            </ol>
+        </section>
+
+        <section id="plan">
+            <h2>Study plan (adjust to your exam date)</h2>
+            <p>If your test is later in December, there is little time. Cover the H chapters first, then drill answers.
+            </p>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th>Days</th>
+                        <th>Focus</th>
+                        <th>Output</th>
+                    </tr>
+                    <tr>
+                        <td>1–2</td>
+                        <td>Ch 6 and Ch 11: SARFAESI, IBC, NI Act, Contract Act, banking laws</td>
+                        <td>One-page timeline sheet; write Q11–Q13, Q23, Q24</td>
+                    </tr>
+                    <tr>
+                        <td>3–4</td>
+                        <td>Ch 7: RBIA, concurrent audit, Basel III, IS audit, fraud</td>
+                        <td>CCCER template; write Q15–Q19</td>
+                    </tr>
+                    <tr>
+                        <td>5–6</td>
+                        <td>Ch 4: LC, BG, collections, packing credit, plus Ch 3 forex</td>
+                        <td>Comparison tables; write Q5–Q8</td>
+                    </tr>
+                    <tr>
+                        <td>7–8</td>
+                        <td>Ch 1–2: ratios, audit opinions, appraisal. Read the Exim Bank annual report</td>
+                        <td>Ratio cheat-sheet; write Q1–Q4</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Ch 5: KYC and AML</td>
+                        <td>Write Q9–Q10</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Ch 8, 9, 10: economy, financial system, tax; current affairs</td>
+                        <td>Write Q20–Q22</td>
+                    </tr>
+                    <tr>
+                        <td>11–12</td>
+                        <td>Two timed case studies (50 min each)</td>
+                        <td>Self-review with CCCER</td>
+                    </tr>
+                    <tr>
+                        <td>13–14</td>
+                        <td>Two full mock papers: 1 case + 6 of 8, 150 minutes, typed</td>
+                        <td>Error log; revise weak chapters</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>Source for exam structure, dates and eligibility: Exim Bank Advertisement No. HRM/MT/M/2026-27/05. Legal
+        thresholds, rates and timelines here are summaries for revision. Check the Bare Act or latest RBI circular
+        before you rely on a figure. This is a study aid, not legal or professional advice.</footer>
+</body>
+
+</html>
